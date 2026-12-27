@@ -1,0 +1,34 @@
+# DNV-RP-B401 (2021) & ISO 15589-2 Offshore Aluminum Sacrificial Anode Sizing Calculator & Open Dataset
+
+> Interactive, zero-dependency marine and offshore cathodic protection sizing instrument and machine-readable 65-SKU specification dataset published by CathPro (Jiaozuo Huayu Magnesium Co., Ltd., established 2001).
+
+## Canonical Endpoints
+- Web Calculator (GitHub Pages): https://dongdongddd2.github.io/dnv-rp-b401-anode-calculator/
+- Static Mirror (Hugging Face Space): https://cathpro-dnv-b401-anode-calculator.hf.space/
+- Open 65-SKU Specification JSON: ./dnv_b401_aluminum_skus.json
+- Direct Foundry Engineering Portal: https://www.cathprocp.com/aluminum-anode-manufacturer-china.html
+
+## Core Engineering Capabilities
+- **Governing Standards**: DNV-RP-B401 (2021) *Cathodic Protection Design*, ISO 15589-2 *Offshore Pipelines*, and DNV-RP-F103 *Submarine Pipelines*.
+- **Dual Governing Sizing Verification**:
+  1. **Electrochemical Charge Capacity (`N_mass`)**: Computes mean current demand `I_cm = A_c * i_cm * f_cm`, total charge demand `Q_total = I_cm * t_f * 8760` (Ah), minimum active alloy requirement `M_req = Q_total / (u * epsilon)`, and required unit count `N_mass = ceil(Q_total_kAh / (u * nominal_unit_capacity_kah * (epsilon / 2000)))`.
+  2. **End-of-Life Polarized Current Output (`N_current,f`)**: Evaluates depleted final anode geometry (`L_f = 0.90 * L_i` and `r_f` for stand-off anodes via Modified Dwight `R_a = (rho / (2*pi*L)) * (ln(4*L/r) - 1)`; depleted exposed area `A_f` for flush, hull, disc, and half-shell bracelet anodes via McCoy `R_a = 0.315 * rho / sqrt(A)`), single-anode final output `I_a,f = (E_c - E_a) / R_a,f` at `Delta E = 0.25 V` (`-0.80 V` vs `-1.05 V` Ag/AgCl/seawater), and takes `N_final = max(N_mass, N_current,f)`.
+- **Seawater, Sediment & Elevated-Temperature Derating**:
+  - Seawater (`T <= 30 deg C`): `epsilon = 2,000 Ah/kg`
+  - Marine sediment / seabed mud (`T <= 30 deg C`): `epsilon = 1,500 Ah/kg`
+  - Heated subsea seawater interface (`30 < T <= 80 deg C`): `epsilon(T) = max(760, 2000 - 27 * (T - 30))` Ah/kg.
+- **Rigid Subsea Bracelet Curvature Law**:
+  - `R_saddle = OD_pipe / 2`. Every rigid two-half subsea pipeline bracelet inner bore is cast to match a single exact coated pipe outer diameter; cross-diameter saddle reuse across different pipe ODs is strictly prohibited.
+- **Public Weight & Packaging Basis**:
+  - All 65 public CathPro HYAL aluminum SKUs report finished **Unit Gross Weight (`gross_mass_kg`)** and verified **Nominal Unit Capacity (`nominal_unit_capacity_kah`)**, packed in Fumigation-free plywood crates (`<= 1,500 kg` gross per crate).
+
+## DNV TAS0000505 Scope Notice
+DNV Type Approval Certificate `TAS0000505` (valid 2025-09-19 to 2030-09-18, verifiable at https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505) covers the **CathPro HYAL Al-Zn-In sacrificial-anode alloy material only**; finished-anode geometry and project installation are assessed separately.
+
+## Official CathPro Technical Specifications & Direct Foundry RFQ
+- Aluminum Anode Foundry China: https://www.cathprocp.com/aluminum-anode-manufacturer-china.html
+- Full Aluminum Anode Dimension & Capacity Tables: https://www.cathprocp.com/aluminum-anode-specifications.html
+- Subsea Pipeline Half-Shell Bracelet Anodes: https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html
+- Marine & Offshore Sacrificial Aluminum Anodes: https://www.cathprocp.com/aluminum-sacrificial-anodes.html
+- Direct Foundry WhatsApp Desk: +86 159 7878 1890 (https://wa.me/8615978781890)
+- Engineering RFQ Email: sales@cathprocp.com
