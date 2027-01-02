@@ -49,7 +49,7 @@ $$I_{ci} = A_c \cdot i_{ci} \cdot f_{ci}, \qquad I_{cm} = A_c \cdot i_{cm} \cdot
 
 $$Q_{\text{total}} = I_{cm} \cdot t_f \cdot 8760 \quad (\text{Ah}) \qquad \left[Q_{\text{total,kAh}} = \frac{Q_{\text{total}}}{1000}\right]$$
 
-### 2.3 Minimum Electrochemical Alloy Mass & High-Temperature Derating
+### 2.3 Minimum Electrochemical Electrochemical Mass & High-Temperature Derating
 
 $$M_{\text{req}} = \frac{I_{cm} \cdot t_f \cdot 8760}{u \cdot \varepsilon(T)} \quad (\text{kg})$$
 

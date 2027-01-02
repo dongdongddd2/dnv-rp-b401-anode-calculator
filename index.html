@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>DNV-RP-B401 (2021) &amp; ISO 15589-2 Offshore Aluminum Sacrificial Anode Sizing Calculator | CathPro</title>
+  <title>CathPro DNV-RP-B401 (2021) &amp; ISO 15589-2 Offshore Aluminum Sacrificial Anode Sizing Calculator</title>
   <meta name="description" content="Interactive DNV-RP-B401 (2021) &amp; ISO 15589-2 offshore platform jacket, wind monopile, and subsea pipeline bracelet aluminum sacrificial anode sizing calculator with dual mass vs. end-of-life polarized current output check and 65-SKU open dataset.">
-  <meta name="keywords" content="DNV-RP-B401 calculator, offshore anode sizing calculator, sacrificial aluminum anode calculator, ISO 15589-2 bracelet anode sizing, Modified Dwight formula, McCoy anode resistance, Al-Zn-In HYAL anode, offshore wind monopile cathodic protection, DNV TAS0000505">
+  <meta name="keywords" content="CathPro, DNV-RP-B401 calculator, offshore anode sizing calculator, sacrificial aluminum anode calculator, ISO 15589-2 bracelet sizing, Modified Dwight formula, McCoy formula, Al-Zn-In HYAL">
   <meta name="author" content="CathPro Engineering Desk (Jiaozuo Huayu Magnesium Co., Ltd.)">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://dongdongddd2.github.io/dnv-rp-b401-anode-calculator/">
@@ -44,7 +44,7 @@
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+          "name": "CathPro",
           "url": "https://www.cathprocp.com",
           "contactPoint": {
             "@type": "ContactPoint",
@@ -62,7 +62,7 @@
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": {
           "@type": "Organization",
-          "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+          "name": "CathPro",
           "url": "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html"
         }
       },
@@ -74,7 +74,7 @@
             "name": "Why does end-of-life polarized current output often govern over total anode mass on coated offshore jackets in DNV-RP-B401?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On Category II and Category III coated offshore structures, the mean coating breakdown factor f_cm over a 25-year life is relatively low (e.g., 0.170 for Cat III at 0-30 m), yielding a moderate total charge demand Q_total. However, at Year 25 the final coating breakdown factor reaches f_cf = 0.320 while each anode has depleted to 80%-90% utilization (L_f = 0.90 * L_i and reduced radius r_f), raising anode-to-seawater resistance R_a,f. Satisfying N * I_a,f >= I_cf therefore frequently requires more anodes—or a longer, more slender stand-off SKU—than sizing by total alloy mass alone."
+              "text": "On Category II and Category III coated offshore structures, the mean coating breakdown factor f_cm over a 25-year life is relatively low (e.g., 0.170 for Cat III at 0-30 m), yielding a moderate total charge demand Q_total. However, at Year 25 the final coating breakdown factor reaches f_cf = 0.320 while each anode has depleted to 80%-90% utilization (L_f = 0.90 * L_i and reduced radius r_f), raising anode-to-seawater resistance R_a,f. Satisfying N * I_a,f >= I_cf therefore frequently requires more anodes—or a longer, more slender stand-off SKU—than sizing by total electrochemical mass alone."
             }
           },
           {
@@ -2748,7 +2748,7 @@
         ['Current Demands (I_ci / I_cm / I_cf)', r.Ici.toFixed(2) + ' / ' + r.Icm.toFixed(2) + ' / ' + r.Icf.toFixed(2), 'A'],
         ['Total Charge Demand (Q_total)', r.Qkah.toFixed(2), 'kAh'],
         ['Design Alloy Capacity (epsilon)', r.eps.toFixed(1), 'Ah/kg'],
-        ['Minimum Active HYAL Alloy Mass (M_req)', r.Mreq.toFixed(2), 'kg (at u = ' + r.u.toFixed(2) + ')'],
+        ['Minimum Active HYAL Electrochemical Mass (M_req)', r.Mreq.toFixed(2), 'kg (at u = ' + r.u.toFixed(2) + ')'],
         ['Selected CathPro Model SKU', s.sku, s.product_family],
         ['Dimensions Specification', s.dimensions_spec, 'mm'],
         ['Unit Gross Weight', s.gross_mass_kg.toFixed(1), 'kg (finished gross per unit)'],
